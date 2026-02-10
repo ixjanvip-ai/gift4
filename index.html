@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هدية عيد الحب</title>
+
+<style>
+body{
+    font-family:Tahoma;
+    background:linear-gradient(135deg,#ffd6e0,#fff);
+    text-align:center;
+    direction:rtl;
+    overflow:hidden;
+}
+
+.container{
+    max-width:520px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,0,0,0.15);
+    margin-top:30px;
+}
+
+/* القلوب */
+.heart{
+    position:fixed;
+    color:#ff4d6d;
+    animation:fall 6s linear infinite;
+}
+@keyframes fall{
+    from{transform:translateY(-100px)}
+    to{transform:translateY(100vh)}
+}
+
+/* القطة */
+.cat{
+    width:170px;
+    animation:float 2s infinite ease-in-out;
+}
+@keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-12px)}
+    100%{transform:translateY(0)}
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes{background:#ff4d6d;color:white}
+.no{background:#999;color:white;position:relative}
+.back{background:#444;color:white}
+.next{background:#ff85a2;color:white}
+
+button:hover{transform:scale(1.1)}
+
+#startPage,#mainPage,#noPage,#giftPage,#letterPage,#memoryPage,#reasonsPage{
+display:none;
+}
+
+/* عداد */
+.count{
+font-size:22px;
+color:#ff4d6d;
+margin:15px;
+}
+
+/* تأثير الكتابة */
+.typing{
+border-right:3px solid;
+white-space:nowrap;
+overflow:hidden;
+animation:typing 4s steps(40,end), blink .8s infinite;
+}
+@keyframes typing{
+from{width:0}
+to{width:100%}
+}
+@keyframes blink{
+50%{border-color:transparent}
+}
+</style>
+</head>
+<body>
+
+<audio id="music" src="music.mp3"></audio>
+
+<div class="container">
+
+<!-- صفحة البداية -->
+<div id="startPage" style="display:block">
+<h2>لدي مفاجأة صغيرة لكِ 🎁</h2>
+<p>اضغطي للبدء</p>
+<button class="yes" onclick="enter()">ابدئي</button>
+</div>
+
+<!-- الصفحة الرئيسية -->
+<div id="mainPage">
+<img class="cat" src="cat.png">
+<h2>رونق</h2>
+<h3>هل تريدين مشاهدة هديتك؟</h3>
+
+<button class="yes" onclick="showGift()">نعم</button>
+<button class="no" id="noBtn">لا</button>
+
+<div class="count" id="countdown"></div>
+</div>
+
+<!-- صفحة الرفض -->
+<div id="noPage">
+<img class="cat" src="sad_cat.png">
+<h3>لا ترفضيني 😔</h3>
+<button class="back" onclick="goBack()">عودة</button>
+</div>
+
+<!-- صفحة الهدية -->
+<div id="giftPage">
+<h2>عيد حب سعيد ❤️</h2>
+<img src="flowers.png" width="240" onclick="openMemories()">
+<p>اضغطي على الورد</p>
+</div>
+
+<!-- صفحة الذكريات -->
+<div id="memoryPage">
+<h2>ذكرياتنا الجميلة</h2>
+<p class="typing">كل لحظة معكِ كانت حياة كاملة...</p>
+<br>
+<button class="next" onclick="showReasons()">التالي</button>
+</div>
+
+<!-- صفحة الأسباب -->
+<div id="reasonsPage">
+<h2>لماذا أحبكِ؟</h2>
+<p>
+• لأنكِ تشبهين الطمأنينة<br>
+• لأن صوتكِ يهدئ قلبي<br>
+• لأنكِ عالمي الصغير<br>
+</p>
+<button class="next" onclick="openLetter()">اقرئي الرسالة</button>
+</div>
+
+<!-- الرسالة -->
+<div id="letterPage">
+<h3>من المخلص لكِ دائماً ❤️</h3>
+<p style="line-height:2">
+أحبكِ لأنكِ الشيء الوحيد الذي يجعل العالم منطقياً.
+أحبكِ لأن وجودكِ وحده يكفيني عن كل شيء.
+كل عام وأنتِ قلبي ونبضي.
+</p>
+</div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+/* دخول */
+function enter(){
+startPage.style.display="none";
+mainPage.style.display="block";
+}
+
+/* زر لا يهرب */
+noBtn.addEventListener("mouseover", () => {
+noBtn.style.position="absolute";
+noBtn.style.top=Math.random()*350+"px";
+noBtn.style.left=Math.random()*250+"px";
+});
+
+noBtn.addEventListener("click", showNo);
+
+function showNo(){
+mainPage.style.display="none";
+noPage.style.display="block";
+}
+
+function goBack(){
+noPage.style.display="none";
+mainPage.style.display="block";
+}
+
+function showGift(){
+document.getElementById("music").play();
+mainPage.style.display="none";
+giftPage.style.display="block";
+}
+
+function openMemories(){
+giftPage.style.display="none";
+memoryPage.style.display="block";
+}
+
+function showReasons(){
+memoryPage.style.display="none";
+reasonsPage.style.display="block";
+}
+
+function openLetter(){
+reasonsPage.style.display="none";
+letterPage.style.display="block";
+}
+
+/* قلوب متساقطة */
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(10+Math.random()*20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},400);
+
+/* عداد لعيد الحب */
+const target = new Date("Feb 14, 2026 00:00:00").getTime();
+setInterval(()=>{
+let now = new Date().getTime();
+let diff = target - now;
+let d = Math.floor(diff/(1000*60*60*24));
+document.getElementById("countdown").innerHTML =
+"باقي "+d+" يوم لعيد الحب";
+},1000);
+</script>
+
+</body>
+</html>
